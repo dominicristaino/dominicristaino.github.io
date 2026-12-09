@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiant floor heating for an atrium | Dominic Ristaino</title>
+<meta name="description" content="Hydronic radiant floor modeled with finite differences in EES and Excel, with trade studies on performance and cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#work">Projects</a><a href="about.html">About</a><a href="assets/Dominic_Ristaino_CV.pdf">CV</a></nav>
+<a class="brand" href="index.html">Dominic Ristaino</a>
+<div class="social"><a href="https://www.linkedin.com/in/dominic-ristaino/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.25H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg></a><a href="mailto:dominic.ristaino@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2 7.6 5.7L19.6 7zM4 8.25V17h16V8.25l-8 6z"/></svg></a></div>
+</div></header>
+<main>
+
+<section class="phead"><div class="wrap">
+<a class="back" href="index.html#work">All projects</a>
+<h1>Radiant floor heating for an atrium</h1>
+<p class="sum">Hydronic radiant floor modeled with finite differences in EES and Excel, with trade studies on performance and cost.</p>
+<dl class="tb"><div><dt>Role</dt><dd>Lead, two-person team</dd></div><div><dt>Context</dt><dd>ME 448 Thermal System Design</dd></div><div><dt>Dates</dt><dd>Winter 2026</dd></div><div><dt>Tools</dt><dd>EES, Excel</dd></div><div><dt>Methods</dt><dd>Finite difference conduction, pipe flow and heat transfer, present-worth analysis</dd></div></dl>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="read" style="margin-bottom:28px"><div class="shot tall"><img src="assets/img/radiant-floor/main.jpg" alt="Radiant floor heating for an atrium" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Radiant floor heating for an atrium</b><code>assets/img/radiant-floor/main.jpg</code></span></div></div></div>
+<div class="read body">
+
+
+<h2>Problem</h2>
+<p>Design a radiant heating system for the 20 by 40 ft atrium of a new community center in Atascadero, CA. Hot water runs through PEX tubing embedded in the concrete slab, and the room must reach 68°F on days as cold as 32°F.</p>
+<h2>Approach</h2>
+<ul>
+<li>Calculated the heat load in EES across outdoor temperatures from 32 to 60°F and designed for the worst case.</li>
+<li>Built a 2D finite difference model of the slab (0.1 in nodes) to choose tube size and spacing that deliver enough heat without passing the pipe temperature limit or creating hot spots. Chose 1/2 in PEX at 16 in spacing.</li>
+<li>Traded off insulation under the slab: 1 in nearly doubled the heat lost to the ground, and 3 in cost too much, so we chose 2 in.</li>
+<li>Extended the model to transient conduction to simulate startup, a 24-hour cooldown and reheat.</li>
+<li>Modeled flow and heat transfer in the tubes in EES (Gnielinski correlation, loop pressure drop with bend losses) and checked the design against ASHRAE panel guidance.</li>
+<li>Selected the pump from the system curve, checked the heat exchanger with LMTD and effectiveness-NTU, and sized the expansion tank.</li>
+<li>Compared 15-year present worth against an electric radiant system.</li>
+</ul>
+<div class="figs">
+<figure class="fig wide"><a class="zoom" href="assets/img/radiant-floor/fd-field.jpg" title="Open full size"><div class="shot "><img src="assets/img/radiant-floor/fd-field.jpg" alt="Finite difference temperature field" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Finite difference temperature field</b><code>assets/img/radiant-floor/fd-field.jpg</code></span></div></div></a><figcaption>Steady-state temperature field around one tube in the slab.</figcaption></figure>
+<figure class="fig"><a class="zoom" href="assets/img/radiant-floor/heatup.jpg" title="Open full size"><div class="shot "><img src="assets/img/radiant-floor/heatup.jpg" alt="Surface temperature during heat-up" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Surface temperature during heat-up</b><code>assets/img/radiant-floor/heatup.jpg</code></span></div></div></a><figcaption>Floor surface temperature, hour by hour, from a cold start.</figcaption></figure>
+<figure class="fig"><a class="zoom" href="assets/img/radiant-floor/pump-curve.jpg" title="Open full size"><div class="shot "><img src="assets/img/radiant-floor/pump-curve.jpg" alt="Pump and system curves" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Pump and system curves</b><code>assets/img/radiant-floor/pump-curve.jpg</code></span></div></div></a><figcaption>Pump and system curves with the operating point.</figcaption></figure>
+</div>
+<h2>Results</h2>
+<ul>
+<li>The design meets the worst-case heat load. From a cold start the floor gets close to steady state in about six to seven hours, so heating has to start several hours before an event, which the proposed controls schedule.</li>
+<li>It costs less to install and much less to run than the electric alternative, so we recommended it.</li>
+<li>Presented the design in a formal technical report and presentation.</li>
+</ul>
+<div class="figs">
+<figure class="fig wide"><a class="zoom" href="assets/img/radiant-floor/present-worth.jpg" title="Open full size"><div class="shot "><img src="assets/img/radiant-floor/present-worth.jpg" alt="Present worth comparison" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Present worth comparison</b><code>assets/img/radiant-floor/present-worth.jpg</code></span></div></div></a><figcaption>Present worth over the system's life against the electric alternative.</figcaption></figure>
+</div>
+
+<nav class="next" aria-label="More projects">
+<a href="engine8-printer.html">Previous: Engine8: 3D printer overhaul and chamber heating model</a>
+<a href="knee-scooter.html">Next: PVC knee scooter</a>
+</nav>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<span>Dominic Ristaino, mechanical engineer, San Luis Obispo, CA</span>
+<span><a href="mailto:dominic.ristaino@gmail.com">dominic.ristaino@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/dominic-ristaino/">LinkedIn</a> &nbsp;|&nbsp; <a href="assets/Dominic_Ristaino_CV.pdf">CV (PDF)</a> &nbsp;|&nbsp; <a href="assets/Dominic_Ristaino_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>

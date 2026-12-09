@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System identification and controller design | Dominic Ristaino</title>
+<meta name="description" content="Modeled an unknown plant from test data and designed a state-feedback controller in MATLAB/Simulink.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#work">Projects</a><a href="about.html">About</a><a href="assets/Dominic_Ristaino_CV.pdf">CV</a></nav>
+<a class="brand" href="index.html">Dominic Ristaino</a>
+<div class="social"><a href="https://www.linkedin.com/in/dominic-ristaino/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.25H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg></a><a href="mailto:dominic.ristaino@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2 7.6 5.7L19.6 7zM4 8.25V17h16V8.25l-8 6z"/></svg></a></div>
+</div></header>
+<main>
+
+<section class="phead"><div class="wrap">
+<a class="back" href="index.html#work">All projects</a>
+<h1>System identification and controller design</h1>
+<p class="sum">Modeled an unknown plant from test data and designed a state-feedback controller in MATLAB/Simulink.</p>
+<dl class="tb"><div><dt>Context</dt><dd>ME 418 Implementation of Mechanical Controls</dd></div><div><dt>Dates</dt><dd>Fall 2025</dd></div><div><dt>Tools</dt><dd>MATLAB, Simulink, MicroPython</dd></div><div><dt>Methods</dt><dd>System ID, state-space, pole placement with integral action</dd></div></dl>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="read" style="margin-bottom:28px"><div class="shot tall"><img src="assets/img/controls-sysid/main.jpg" alt="System identification and controller design" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: System identification and controller design</b><code>assets/img/controls-sysid/main.jpg</code></span></div></div></div>
+<div class="read body">
+
+
+<h2>Problem</h2>
+<p>Identify an unknown plant from its response to test inputs, then design a controller that settles within 10 seconds with under 10% overshoot and no steady-state error, without exceeding the actuator limit.</p>
+<h2>Approach</h2>
+<ul>
+<li>Ran open- and closed-loop impulse, step and chirp tests, and estimated the frequency response from the chirp data.</li>
+<li>Fit second-order models by hand from the impulse and step data, then used the Bode plot to build a fourth-order model with a pole at the origin, adjusting gain and damping until it matched the measured responses.</li>
+<li>Converted the model to state space and checked stability, controllability and observability. Physically, it behaves like two masses joined by a spring and damper and free to move as a rigid body.</li>
+<li>Used the root locus to show that proportional control alone could not remove the oscillation, then designed full-state feedback with integral action by pole placement.</li>
+<li>Also in the course: programmed a PI motor speed controller in MicroPython with encoder feedback and compared measured step responses with simulation.</li>
+</ul>
+<div class="figs">
+<figure class="fig"><a class="zoom" href="assets/img/controls-sysid/impulse-fit.jpg" title="Open full size"><div class="shot "><img src="assets/img/controls-sysid/impulse-fit.jpg" alt="Impulse response, model vs measured" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Impulse response, model vs measured</b><code>assets/img/controls-sysid/impulse-fit.jpg</code></span></div></div></a><figcaption>Open-loop impulse response: identified model against measured data.</figcaption></figure>
+<figure class="fig"><a class="zoom" href="assets/img/controls-sysid/bode.jpg" title="Open full size"><div class="shot "><img src="assets/img/controls-sysid/bode.jpg" alt="Bode plot from chirp data" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Bode plot from chirp data</b><code>assets/img/controls-sysid/bode.jpg</code></span></div></div></a><figcaption>Frequency response estimated from the chirp test.</figcaption></figure>
+<figure class="fig"><a class="zoom" href="assets/img/controls-sysid/root-locus.jpg" title="Open full size"><div class="shot "><img src="assets/img/controls-sysid/root-locus.jpg" alt="Root locus" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Root locus</b><code>assets/img/controls-sysid/root-locus.jpg</code></span></div></div></a><figcaption>Root locus of the identified model.</figcaption></figure>
+<figure class="fig"><a class="zoom" href="assets/img/controls-sysid/designed-step.jpg" title="Open full size"><div class="shot "><img src="assets/img/controls-sysid/designed-step.jpg" alt="Designed closed-loop step response" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Designed closed-loop step response</b><code>assets/img/controls-sysid/designed-step.jpg</code></span></div></div></a><figcaption>Closed-loop step response of the designed controller on the model.</figcaption></figure>
+</div>
+<h2>Results</h2>
+<ul>
+<li>On the identified model, the controller met every requirement: fast settling, low overshoot, zero steady-state error and actuator effort within the limit.</li>
+<li>On the true plant, the same gains stayed within the actuator limit but oscillated more and missed the settling and overshoot targets. That gap showed where the identified model was still off.</li>
+</ul>
+<div class="figs">
+<figure class="fig wide"><a class="zoom" href="assets/img/controls-sysid/plant-step.jpg" title="Open full size"><div class="shot "><img src="assets/img/controls-sysid/plant-step.jpg" alt="Step response on the true plant" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Step response on the true plant</b><code>assets/img/controls-sysid/plant-step.jpg</code></span></div></div></a><figcaption>The same controller on the true plant.</figcaption></figure>
+</div>
+
+<nav class="next" aria-label="More projects">
+<a href="applied-fea.html">Previous: Applied FEA in ANSYS</a>
+<a href="vibrations-lab.html">Next: Vibration and modal testing</a>
+</nav>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<span>Dominic Ristaino, mechanical engineer, San Luis Obispo, CA</span>
+<span><a href="mailto:dominic.ristaino@gmail.com">dominic.ristaino@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/dominic-ristaino/">LinkedIn</a> &nbsp;|&nbsp; <a href="assets/Dominic_Ristaino_CV.pdf">CV (PDF)</a> &nbsp;|&nbsp; <a href="assets/Dominic_Ristaino_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>

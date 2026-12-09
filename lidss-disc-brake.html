@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIDSS pedestal disc brake conversion | Dominic Ristaino</title>
+<meta name="description" content="Worm-gear disc brake that locks an LLNL camera pedestal at any angle and holds with the power off.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#work">Projects</a><a href="about.html">About</a><a href="assets/Dominic_Ristaino_CV.pdf">CV</a></nav>
+<a class="brand" href="index.html">Dominic Ristaino</a>
+<div class="social"><a href="https://www.linkedin.com/in/dominic-ristaino/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.25H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg></a><a href="mailto:dominic.ristaino@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2 7.6 5.7L19.6 7zM4 8.25V17h16V8.25l-8 6z"/></svg></a></div>
+</div></header>
+<main>
+
+<section class="phead"><div class="wrap">
+<a class="back" href="index.html#work">All projects</a>
+<h1>LIDSS pedestal disc brake conversion</h1>
+<p class="sum">Worm-gear disc brake that locks an LLNL camera pedestal at any angle and holds with the power off.</p>
+<dl class="tb"><div><dt>Role</dt><dd>Project lead, primary CAD designer and analyst</dd></div><div><dt>Sponsor</dt><dd>Lawrence Livermore National Laboratory</dd></div><div><dt>Context</dt><dd>Cal Poly senior design (ME 428/429/430), four-person team</dd></div><div><dt>Dates</dt><dd>Sep 2025 - Jun 2026</dd></div><div><dt>Methods</dt><dd>CAD, FEA, FMEA, brake force testing, machining</dd></div><div><dt>Electronics</dt><dd>Arduino UNO, L298N motor driver, ACS712 current sensor</dd></div></dl>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="read" style="margin-bottom:28px"><div class="shot tall"><img src="assets/img/lidss-disc-brake/main.jpg" alt="LIDSS pedestal disc brake conversion" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: LIDSS pedestal disc brake conversion</b><code>assets/img/lidss-disc-brake/main.jpg</code></span></div></div></div>
+<div class="read body">
+
+
+<h2>Problem</h2>
+<p>The LIDSS camera pedestal is a three-axis SeaTel stabilization mount used on LLNL's sea-based sensor platforms. Each axis was locked with a solenoid-actuated pin in a slotted plate. That gave only a few discrete locking positions, left play in the holes, still needed separate braces for shipping, and the locking plates had broken teeth under impact loads.</p>
+<p>The sponsor wanted a lock that holds at any angle with no play, stays locked when power is removed (24 V system), and does not limit the pedestal's range of motion or add drag.</p>
+<h2>My role</h2>
+<p>I led the team and was the primary CAD designer and analyst. I turned the sponsor's needs into engineering requirements and carried the design from concept through CAD, analysis, manufacturing, testing, electromechanical integration and delivery.</p>
+<h2>Design</h2>
+<ul>
+<li>A DC gearmotor drives a hardened steel worm (30:1) into a bronze worm wheel, which turns the lever shaft of a mechanical disc brake caliper.</li>
+<li>The worm cannot be back-driven, so the brake stays clamped with no power. The motor only runs to lock or unlock.</li>
+<li>A disc brake can lock at any angle with no play, and under a large impact the disc slips instead of breaking parts.</li>
+<li>We built the yaw axis as the verification prototype and designed the pitch and roll axes in CAD for future builds.</li>
+</ul>
+<div class="figs">
+<figure class="fig wide"><a class="zoom" href="assets/img/lidss-disc-brake/assembly.jpg" title="Open full size"><div class="shot "><img src="assets/img/lidss-disc-brake/assembly.jpg" alt="Exploded yaw-axis assembly and pitch/roll CAD" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Exploded yaw-axis assembly and pitch/roll CAD</b><code>assets/img/lidss-disc-brake/assembly.jpg</code></span></div></div></a><figcaption>Yaw-axis assembly (left) and pitch and roll axis designs (right).</figcaption></figure>
+</div>
+<h2>Manufacturing</h2>
+<ul>
+<li>Stainless steel mounting bracket and bearing mounts water-jet cut and bent by a vendor, then drilled and tapped on a CNC mill.</li>
+<li>Keyed shaft cut to length and grooved for retaining rings on the lathe.</li>
+<li>Worm bonded with Loctite 609. Worm wheel bonded with JB Weld, using a 3D-printed break-away spacer to hold its height while it cured.</li>
+<li>The purchased yaw disc was too small to clamp well, so we made a larger disc from 16-gauge sheet.</li>
+</ul>
+<div class="figs">
+<figure class="fig"><a class="zoom" href="assets/img/lidss-disc-brake/prototype.jpg" title="Open full size"><div class="shot "><img src="assets/img/lidss-disc-brake/prototype.jpg" alt="Bench prototype photo" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Bench prototype photo</b><code>assets/img/lidss-disc-brake/prototype.jpg</code></span></div></div></a><figcaption>Brake drive on the bench before installation.</figcaption></figure>
+<figure class="fig"><a class="zoom" href="assets/img/lidss-disc-brake/hardware.jpg" title="Open full size"><div class="shot "><img src="assets/img/lidss-disc-brake/hardware.jpg" alt="Brake installed on the pedestal" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Brake installed on the pedestal</b><code>assets/img/lidss-disc-brake/hardware.jpg</code></span></div></div></a><figcaption>Yaw-axis brake installed on the pedestal.</figcaption></figure>
+</div>
+<h2>Electronics and firmware</h2>
+<p>An Arduino UNO drives the 24 V motor through an L298N H-bridge. An ACS712 Hall-effect sensor measures motor current, which stands in for output torque. I wrote the firmware as a state machine (idle, tightening, releasing):</p>
+<ul>
+<li>Tightening ramps the PWM duty cycle, samples current at about 100 Hz and cuts power once current passes a calibrated threshold. The worm then holds the brake.</li>
+<li>The controller records how long tightening took and reverses for the same time on release, which gives repeatable positioning without an encoder.</li>
+<li>Safety checks: an absolute current ceiling that stops the motor immediately, a timeout if the threshold is never reached, and overcurrent checks during the startup ramp.</li>
+</ul>
+<div class="figs">
+<figure class="fig wide"><a class="zoom" href="assets/img/lidss-disc-brake/electronics.jpg" title="Open full size"><div class="shot "><img src="assets/img/lidss-disc-brake/electronics.jpg" alt="Wiring diagram and motor current plot" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Wiring diagram and motor current plot</b><code>assets/img/lidss-disc-brake/electronics.jpg</code></span></div></div></a><figcaption>Wiring diagram and measured motor current over a tighten and release cycle.</figcaption></figure>
+</div>
+<h2>Testing and analysis</h2>
+<div class="figs">
+<figure class="fig"><a class="zoom" href="assets/img/lidss-disc-brake/test.jpg" title="Open full size"><div class="shot "><img src="assets/img/lidss-disc-brake/test.jpg" alt="Brake force test setup and free-body diagram" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Brake force test setup and free-body diagram</b><code>assets/img/lidss-disc-brake/test.jpg</code></span></div></div></a><figcaption>Benchtop pull test and the free-body model used to back out brake force.</figcaption></figure>
+<figure class="fig"><a class="zoom" href="assets/img/lidss-disc-brake/force-plot.jpg" title="Open full size"><div class="shot "><img src="assets/img/lidss-disc-brake/force-plot.jpg" alt="Brake force vs applied torque" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: Brake force vs applied torque</b><code>assets/img/lidss-disc-brake/force-plot.jpg</code></span></div></div></a><figcaption>Brake force rose linearly with applied torque.</figcaption></figure>
+<figure class="fig wide"><a class="zoom" href="assets/img/lidss-disc-brake/fea.jpg" title="Open full size"><div class="shot "><img src="assets/img/lidss-disc-brake/fea.jpg" alt="FEA of worm, bracket and worm wheel" loading="lazy" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph"><span><b>Image to add: FEA of worm, bracket and worm wheel</b><code>assets/img/lidss-disc-brake/fea.jpg</code></span></div></div></a><figcaption>FEA of the most loaded parts, with minimum factors of safety.</figcaption></figure>
+</div>
+<h2>Results</h2>
+<ul>
+<li>The prototype passed every specification in the scope of work: clamping torque, fit, FEA stress and deflection, no interference with motion, fail-safe locking, zero play, locking at any angle and slip under impact.</li>
+<li>Brake force testing showed a linear torque-to-clamping relationship, with holding torque well above the requirement at the design input.</li>
+<li>FEA showed a minimum factor of safety above 2 for every critical part.</li>
+<li>Delivered with a full user manual: components, assembly, inspection, operation, electronics, maintenance, troubleshooting and repair.</li>
+</ul>
+<h2>What I would change</h2>
+<p>The motor and gear set were far stronger than the brake needed, so the next version should use a smaller motor and a lower reduction. A custom caliper would also remove the play in the off-the-shelf brake pads.</p>
+
+<nav class="next" aria-label="More projects">
+<a href="camx-filled-hole-tension.html">Previous: CAMX 2026 paper: filled-hole tension of CNT/epoxy</a>
+<a href="engine8-printer.html">Next: Engine8: 3D printer overhaul and chamber heating model</a>
+</nav>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<span>Dominic Ristaino, mechanical engineer, San Luis Obispo, CA</span>
+<span><a href="mailto:dominic.ristaino@gmail.com">dominic.ristaino@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/dominic-ristaino/">LinkedIn</a> &nbsp;|&nbsp; <a href="assets/Dominic_Ristaino_CV.pdf">CV (PDF)</a> &nbsp;|&nbsp; <a href="assets/Dominic_Ristaino_Resume.pdf">Resume (PDF)</a></span>
+</div></footer>
+</body>
+</html>
